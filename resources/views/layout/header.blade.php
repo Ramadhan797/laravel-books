@@ -11,7 +11,13 @@
 <body class="bg-gray-100">
     <div class="flex h-screen">
         <aside class="w-64 bg-gray-800 text-white flex flex-col fixed left-0 top-0 bottom-0 overflow-y-auto">
-            <div class="p-4 text-center text-lg font-bold bg-gray-900">Panel Admin</div>
+            <div class="p-4 text-center text-lg font-bold bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+                @if(Auth::user()->email == 'fika1717@gmail.com')
+                    <i class="fas fa-cog mr-2"></i>Admin Panel
+                @else
+                    <i class="fas fa-book mr-2"></i>User Panel
+                @endif
+            </div>
             <nav class="flex-1">
                 <ul class="space-y-2 p-4">
                     <li>
@@ -21,6 +27,14 @@
                             <span class="ml-3">Dashboard</span>
                         </a>
                     </li>
+                    <li>
+                        <a href="#"
+                           class="custom_a">
+                            <span class="material-icons">person</span>
+                            <span class="ml-3">Profil: {{ Auth::user()->name }}</span>
+                        </a>
+                    </li>
+                    @if(Auth::user()->email == 'fika1717@gmail.com')
                     <li>
                         <a href="{{ route('kategori.index') }}"
                            class="custom_a {{ request()->routeIs('kategori.*') ? 'custom_menu' : '' }}">
@@ -42,6 +56,7 @@
                             <span class="ml-3">Buku</span>
                         </a>
                     </li>
+                    @endif
                 </ul>
             </nav>
             @if (Auth::check())

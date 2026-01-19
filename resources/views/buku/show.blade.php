@@ -35,6 +35,11 @@
           </td>
         </tr>
         <tr>
+          <td class="custom_td1">Harga</td>
+          <td class="custom_td1">:</td>
+          <td class="custom_td1">Rp {{ number_format($buku->harga, 0, ',', '.') }}</td>
+        </tr>
+        <tr>
           <td class="custom_td1">Penerbit</td>
           <td class="custom_td1">:</td>
           <td class="custom_td1">{{ $buku->penerbit->nama_penerbit }}</td>

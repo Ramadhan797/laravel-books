@@ -61,6 +61,7 @@ class BukuController extends Controller
             'kategori_id' => 'required',
             'penerbit_id' => 'required',
             'stok' => 'required|integer|min:0',
+            'harga' => 'required|numeric|min:0',
             'file_cover' => 'nullable|image|mimes:jpeg,png,jpg|max:1024',
         ],[
             'judul.required' => 'Judul harus diisi',
@@ -71,6 +72,9 @@ class BukuController extends Controller
             'stok.required' => 'Stok harus diisi',
             'stok.integer' => 'Stok harus berupa angka',
             'stok.min' => 'Stok tidak boleh kurang dari 0',
+            'harga.required' => 'Harga harus diisi',
+            'harga.numeric' => 'Harga harus berupa angka',
+            'harga.min' => 'Harga tidak boleh kurang dari 0',
         ]);
 
         if ($request->hasFile('file_cover')) {
@@ -123,6 +127,7 @@ class BukuController extends Controller
             'kategori_id' => 'required',
             'penerbit_id' => 'required',
             'stok' => 'required|integer|min:0',
+            'harga' => 'required|numeric|min:0',
             'file_cover' => 'nullable|image|mimes:jpeg,png,jpg|max:1024',
         ]);
 

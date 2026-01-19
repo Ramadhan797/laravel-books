@@ -16,6 +16,7 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('penerbit', PenerbitController::class);
     Route::resource('buku', BukuController::class);
     Route::resource('home', HomeController::class);
+    Route::post('/beli/{buku}', [HomeController::class, 'beli'])->name('beli');
 });
 
 Route::get('/login', [AuthManualController::class, 'index'])->name('login');

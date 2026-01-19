@@ -21,9 +21,10 @@ class BukuFactory extends Factory
             'pengarang' => $this->faker->name,
             'cover' => '',
             'tahun_terbit' => $this->faker->year,
-            'kategori_id' => $this->faker->numberBetween(1, 6),
-            'penerbit_id' => $this->faker->numberBetween(1, 6),
+            'kategori_id' => \App\Models\Kategori::inRandomOrder()->first()->id ?? 1,
+            'penerbit_id' => \App\Models\Penerbit::inRandomOrder()->first()->id ?? 1,
             'stok' => $this->faker->numberBetween(0, 100),
+            'harga' => $this->faker->randomFloat(2, 10, 500),
         ];
     }
 }

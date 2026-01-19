@@ -7,18 +7,19 @@
         <button type="submit" class="custom_tbl_det ml-2">Cari</button>
     </form>
     </div>
-    <table class="custom_table">
-    <thead>
-        <tr class="custom_tr">
-        <th class="custom_th">No</th>
-        <th class="custom_th">Cover</th>
-        <th class="custom_th">Judul Buku</th>
-        <th class="custom_th">Pengarang</th>
-        <th class="custom_th">Tahun</th>
-        <th class="custom_th">Stok</th>
-        <th class="custom_th">Penerbit</th>
-        <th class="custom_th">Kategori</th>
-        <th class="custom_th width=180px">Aksi</th>
+    <table class="min-w-full bg-white rounded-xl shadow-lg overflow-hidden">
+    <thead class="bg-gradient-to-r from-blue-500 to-purple-600 text-white">
+        <tr>
+        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">No</th>
+        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Cover</th>
+        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Judul Buku</th>
+        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Pengarang</th>
+        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Tahun</th>
+        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Stok</th>
+        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Harga</th>
+        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Penerbit</th>
+        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Kategori</th>
+        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Aksi</th>
         </tr>
     </thead>
     <tbody>
@@ -40,6 +41,7 @@
                 <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded">Habis</span>
             @endif
         </td>
+        <td class="custom_td">Rp {{ number_format($r->harga, 0, ',', '.') }}</td>
         <td class="custom_td">{{ $r->penerbit->nama_penerbit }}</td>
         <td class="custom_td">{{ $r->kategori->nama_kategori }}</td>
         <td class="custom_td">

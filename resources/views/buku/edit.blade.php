@@ -20,6 +20,10 @@
         <input type="number" name="stok" id="" class="custom_input" value="{{ $buku->stok }}" min="0">
       </div>
       <div class="custom_div">
+        <label for="" class="custom_label">Harga:</label>
+        <input type="number" name="harga" id="" class="custom_input" value="{{ $buku->harga }}" step="0.01" min="0">
+      </div>
+      <div class="custom_div">
         <label for="" class="custom_label">Penerbit:</label>
         <select name="penerbit_id" id="" class="custom_input">
           @foreach ($penerbit as $p)

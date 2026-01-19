@@ -25,6 +25,10 @@ class DatabaseSeeder extends Seeder
         *       'password' => Hash::make('12345678'),
         *   ]); */
 
+        \App\Models\Kategori::factory()->count(10)->create();
+        \App\Models\Penerbit::factory()->count(10)->create();
         Buku::factory()->count(50)->create();
+
+        \App\Models\Penjualan::factory()->count(100)->create();
     }
 }

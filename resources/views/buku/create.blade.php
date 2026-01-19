@@ -43,6 +43,16 @@
         @enderror
       </div>
       <div class="custom_div">
+        <label for="" class="custom_label">Harga:</label>
+        <input type="number" name="harga" value="{{ old('harga', 0) }}" step="0.01"
+        id="" placeholder="Masukkan harga buku" min="0" class="custom_input @error('harga')
+            custom_validasi
+        @enderror">
+        @error('harga')
+            <div class="mt-1 text-red 500 text-sm">{{ $message }}</div>
+        @enderror
+      </div>
+      <div class="custom_div">
         <label for="" class="custom_label">Penerbit:</label>
         <select name="penerbit_id" value="{{ old('penerbit_id') }}"
         id="" class="custom_input @error('penerbit_id')

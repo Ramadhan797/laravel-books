@@ -20,6 +20,7 @@ class Buku extends Model
         'kategori_id',
         'penerbit_id',
         'stok',
+        'harga',
     ];
 
     public function kategori(): BelongsTo
